@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Download final portfolio build
         run: |
-          curl -L --fail --retry 5 --retry-all-errors https://clever-bat-mwwv6.ship.place/pixel-portfolio-prototype.zip -o /tmp/portfolio.zip
+          curl -L --fail --retry 5 --retry-all-errors https://simple-postage-togcw.ship.place/pixel-portfolio-prototype.zip -o /tmp/portfolio.zip
           mkdir -p _site
           unzip -q /tmp/portfolio.zip -d _site
           cp /tmp/portfolio.zip _site/pixel-portfolio-prototype.zip
