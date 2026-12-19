@@ -26,25 +26,8 @@ jobs:
           curl -L --fail --retry 5 --retry-all-errors https://github.com/user-attachments/files/36599183/pixel-portfolio-prototype-restored.zip -o /tmp/portfolio.zip
           mkdir -p _site
           unzip -q /tmp/portfolio.zip -d _site
-          export HERO_DEFAULT="$(base64 -w 0 _site/assets/guide/hero-default.png)"
-          export HERO_MARIO="$(base64 -w 0 _site/assets/guide/hero-mario.png)"
-          export HERO_CONTRA="$(base64 -w 0 _site/assets/guide/hero-contra.png)"
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          css_path = Path('_site/styles.css')
-          css = css_path.read_text()
-          assets = [('hero-default.png', 'HERO_DEFAULT'), ('hero-mario.png', 'HERO_MARIO'), ('hero-contra.png', 'HERO_CONTRA')]
-          for name, key in assets:
-              data_uri = 'data:image/png;base64,' + os.environ[key]
-              for version in ('29', '30'):
-                  css = css.replace(f'assets/guide/{name}?v={version}', data_uri)
-          css_path.write_text(css)
-          html_path = Path('_site/index.html')
-          html = html_path.read_text().replace('guide-thumbnails-v45', 'guide-thumbnails-v47').replace('guide-thumbnails-v46', 'guide-thumbnails-v47')
-          html_path.write_text(html)
-          PY
-          cp /tmp/portfolio.zip _site/pixel-portfolio-prototype.zip
+          sed -i -e 's/guide-thumbnails-v45/20261220-safari-normal-v48/g' -e 's/guide-thumbnails-v46/20261220-safari-normal-v48/g' -e 's/?v=29/?v=30/g' _site/styles.css _site/index.html
+          cp /tmp/portfolio.zip _site/pixel-portfolio-prototype-restored.zip
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
