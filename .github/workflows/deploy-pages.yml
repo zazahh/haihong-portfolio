@@ -21,9 +21,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download final portfolio build
+      - name: Download latest portfolio build
         run: |
-          curl -L --fail --retry 5 --retry-all-errors https://faint-period-xevhn.ship.place/pixel-portfolio-prototype.zip -o /tmp/portfolio.zip
+          curl -L --fail --retry 5 --retry-all-errors https://github.com/user-attachments/files/36599183/pixel-portfolio-prototype-restored.zip -o /tmp/portfolio.zip
           mkdir -p _site
           unzip -q /tmp/portfolio.zip -d _site
           cp /tmp/portfolio.zip _site/pixel-portfolio-prototype.zip
